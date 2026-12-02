@@ -14,20 +14,20 @@ const socials: SocialLink[] = [
 
 export default function Footer(): JSX.Element {
   return (
-    <footer className="bg-neutral-950 border-t border-neutral-800 py-10 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-2xl font-extrabold text-red-500">🍕 Bella Pizza</p>
-        <p className="text-neutral-500 text-sm text-center">
+    <footer className="site-footer">
+      <div className="container footer-flex">
+        <p className="footer-logo">🍕 Bella Pizza</p>
+        <p className="footer-copy">
           © {new Date().getFullYear()} Bella Pizza. Todos os direitos
           reservados.
         </p>
-        <div className="flex gap-4 text-2xl">
+        <div className="social-links">
           {socials.map((social: SocialLink) => (
             <a
               key={social.label}
               href={social.href}
               aria-label={social.label}
-              className="hover:opacity-70 transition-opacity"
+              className="social-icon-link"
             >
               {social.icon}
             </a>
