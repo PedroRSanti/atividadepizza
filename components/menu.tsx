@@ -62,42 +62,28 @@ const pizzas: Pizza[] = [
 
 export default function Menu(): JSX.Element {
   return (
-    <section id="menu" className="py-24 px-6 bg-neutral-900">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <span className="text-red-500 font-semibold">NOSSO MENU</span>
-          <h2 className="text-4xl md:text-5xl font-extrabold mt-3 mb-4">
-            Sabores que conquistam
-          </h2>
-          <p className="text-neutral-400 max-w-xl mx-auto">
+    <section id="menu" className="menu-section">
+      <div className="container">
+        <div className="menu-header">
+          <span className="badge-text">NOSSO MENU</span>
+          <h2 className="section-title">Sabores que conquistam</h2>
+          <p className="text-muted menu-subtitle">
             Cada pizza é preparada na hora com ingredientes selecionados.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="menu-grid">
           {pizzas.map((pizza: Pizza) => (
-            <article
-              key={pizza.id}
-              className="bg-neutral-950 border border-neutral-800 hover:border-red-500/50 rounded-2xl p-6 transition-all hover:-translate-y-1"
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="text-5xl">{pizza.emoji}</div>
-                <span className="text-xs bg-red-600/20 text-red-400 px-3 py-1 rounded-full font-semibold">
-                  {pizza.tag}
-                </span>
+            <article key={pizza.id} className="pizza-card">
+              <div className="pizza-card-header">
+                <div className="pizza-emoji-large">{pizza.emoji}</div>
+                <span className="pizza-tag">{pizza.tag}</span>
               </div>
-              <h3 className="text-xl font-bold mb-2">{pizza.name}</h3>
-              <p className="text-neutral-400 text-sm mb-4">
-                {pizza.description}
-              </p>
-              <div className="flex items-center justify-between">
-                <span className="text-2xl font-extrabold text-red-500">
-                  {pizza.price}
-                </span>
-                <button
-                  type="button"
-                  className="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
-                >
+              <h3 className="pizza-name">{pizza.name}</h3>
+              <p className="pizza-description">{pizza.description}</p>
+              <div className="pizza-footer">
+                <span className="pizza-price">{pizza.price}</span>
+                <button type="button" className="btn-add">
                   Adicionar
                 </button>
               </div>

@@ -41,48 +41,39 @@ export default function Contact(): JSX.Element {
   };
 
   return (
-    <section id="contato" className="py-24 px-6 bg-neutral-900">
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+    <section id="contato" className="contact-section">
+      <div className="container contact-grid">
         <div>
-          <span className="text-red-500 font-semibold">PEÇA AGORA</span>
-          <h2 className="text-4xl md:text-5xl font-extrabold mt-3 mb-6">
+          <span className="badge-text">PEÇA AGORA</span>
+          <h2 className="section-title">
             Delivery em
             <br />
-            <span className="text-red-500">30 minutos</span>
+            <span className="highlight">30 minutos</span>
           </h2>
-          <p className="text-neutral-400 mb-8 leading-relaxed">
+          <p className="text-muted">
             Faça seu pedido pelo formulário ou entre em contato pelos nossos
             canais. Estamos prontos para te atender!
           </p>
 
-          <div className="space-y-4">
+          <div className="contact-items-list">
             {contactItems.map((item: ContactItem) => (
-              <div
-                key={item.label}
-                className="flex items-center gap-4 bg-neutral-950 rounded-xl p-4 border border-neutral-800"
-              >
-                <span className="text-2xl">{item.icon}</span>
+              <div key={item.label} className="contact-card">
+                <span className="contact-icon">{item.icon}</span>
                 <div>
-                  <p className="text-sm text-neutral-500">{item.label}</p>
-                  <p className="font-semibold">{item.value}</p>
+                  <p className="contact-label-small">{item.label}</p>
+                  <p className="contact-value">{item.value}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-neutral-950 border border-neutral-800 rounded-2xl p-6 md:p-8"
-        >
-          <h3 className="text-2xl font-bold mb-6">Faça seu pedido</h3>
+        <form onSubmit={handleSubmit} className="contact-form">
+          <h3 className="form-title">Faça seu pedido</h3>
 
-          <div className="space-y-4">
-            <div>
-              <label
-                htmlFor="nome"
-                className="block text-sm text-neutral-400 mb-2"
-              >
+          <div className="form-group-list">
+            <div className="form-field">
+              <label htmlFor="nome" className="form-label">
                 Nome
               </label>
               <input
@@ -92,15 +83,12 @@ export default function Contact(): JSX.Element {
                 required
                 value={form.nome}
                 onChange={handleChange}
-                className="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-4 py-3 focus:outline-none focus:border-red-500 transition-colors"
+                className="form-input"
                 placeholder="Seu nome"
               />
             </div>
-            <div>
-              <label
-                htmlFor="telefone"
-                className="block text-sm text-neutral-400 mb-2"
-              >
+            <div className="form-field">
+              <label htmlFor="telefone" className="form-label">
                 Telefone
               </label>
               <input
@@ -110,15 +98,12 @@ export default function Contact(): JSX.Element {
                 required
                 value={form.telefone}
                 onChange={handleChange}
-                className="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-4 py-3 focus:outline-none focus:border-red-500 transition-colors"
+                className="form-input"
                 placeholder="(11) 99999-9999"
               />
             </div>
-            <div>
-              <label
-                htmlFor="pedido"
-                className="block text-sm text-neutral-400 mb-2"
-              >
+            <div className="form-field">
+              <label htmlFor="pedido" className="form-label">
                 Seu pedido
               </label>
               <textarea
@@ -128,18 +113,15 @@ export default function Contact(): JSX.Element {
                 value={form.pedido}
                 onChange={handleChange}
                 rows={4}
-                className="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-4 py-3 focus:outline-none focus:border-red-500 transition-colors resize-none"
+                className="form-input form-textarea"
                 placeholder="Ex: 1x Margherita + 1x Pepperoni"
               />
             </div>
-            <button
-              type="submit"
-              className="w-full bg-red-600 hover:bg-red-700 py-4 rounded-lg font-bold text-lg transition-colors"
-            >
+            <button type="submit" className="btn-submit">
               Enviar Pedido 🍕
             </button>
             {sent && (
-              <p role="status" className="text-green-400 text-center text-sm">
+              <p role="status" className="status-success">
                 ✓ Pedido enviado com sucesso! Entraremos em contato.
               </p>
             )}

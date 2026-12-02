@@ -13,47 +13,39 @@ const stats: Stat[] = [
 
 export default function Hero(): JSX.Element {
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-red-950/40 via-neutral-950 to-neutral-950" />
+    <section className="hero-section">
+      <div className="hero-overlay" />
 
-      <div className="relative max-w-6xl mx-auto px-6 text-center">
-        <span className="inline-block bg-red-600/20 text-red-400 px-4 py-1 rounded-full text-sm font-semibold mb-6 border border-red-600/30">
+      <div className="relative container hero-content">
+        <span className="hero-badge">
           🔥 Massa artesanal desde 1995
         </span>
 
-        <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+        <h1 className="hero-title">
           A pizza que
           <br />
-          <span className="text-red-500">abraça sua alma</span>
+          <span className="highlight">abraça sua alma</span>
         </h1>
 
-        <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto mb-10">
+        <p className="hero-subtitle">
           Ingredientes frescos, forno a lenha e receitas tradicionais italianas.
           Entrega em até 30 minutos na sua porta.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="#menu"
-            className="bg-red-600 hover:bg-red-700 px-8 py-4 rounded-full font-bold text-lg transition-all hover:scale-105"
-          >
+        <div className="hero-buttons">
+          <a href="#menu" className="btn-primary">
             Ver Menu Completo
           </a>
-          <a
-            href="#contato"
-            className="border-2 border-neutral-700 hover:border-red-500 px-8 py-4 rounded-full font-bold text-lg transition-all"
-          >
+          <a href="#contato" className="btn-outline">
             Fazer Pedido
           </a>
         </div>
 
-        <div className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+        <div className="hero-stats">
           {stats.map((stat: Stat) => (
             <div key={stat.label}>
-              <p className="text-3xl font-extrabold text-red-500">
-                {stat.value}
-              </p>
-              <p className="text-sm text-neutral-400">{stat.label}</p>
+              <p className="stat-value">{stat.value}</p>
+              <p className="stat-label">{stat.label}</p>
             </div>
           ))}
         </div>

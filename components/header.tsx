@@ -18,33 +18,26 @@ export default function Header(): JSX.Element {
   const [open, setOpen] = useState<boolean>(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="text-2xl font-extrabold text-red-500">
+    <header className="site-header">
+      <div className="container header-flex">
+        <a href="#" className="header-logo">
           🍕 Bella Pizza
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="desktop-nav">
           {links.map((link: NavLink) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-neutral-300 hover:text-red-500 transition-colors"
-            >
+            <a key={link.href} href={link.href} className="nav-link">
               {link.label}
             </a>
           ))}
-          <a
-            href="#contato"
-            className="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-full font-semibold transition-colors"
-          >
+          <a href="#contato" className="nav-btn">
             Pedir Agora
           </a>
         </nav>
 
         <button
           onClick={() => setOpen((prev) => !prev)}
-          className="md:hidden text-2xl"
+          className="mobile-menu-btn"
           aria-label="Abrir menu"
           aria-expanded={open}
         >
@@ -53,13 +46,13 @@ export default function Header(): JSX.Element {
       </div>
 
       {open && (
-        <nav className="md:hidden px-6 pb-4 flex flex-col gap-4">
+        <nav className="mobile-nav">
           {links.map((link: NavLink) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="text-neutral-300 hover:text-red-500"
+              className="mobile-nav-link"
             >
               {link.label}
             </a>
@@ -67,7 +60,7 @@ export default function Header(): JSX.Element {
           <a
             href="#contato"
             onClick={() => setOpen(false)}
-            className="bg-red-600 text-center px-5 py-2 rounded-full font-semibold"
+            className="mobile-nav-btn"
           >
             Pedir Agora
           </a>
